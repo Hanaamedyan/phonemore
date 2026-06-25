@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abonnement — PhoneMore</title>
+<meta name="description" content="Velg riktig mobilabonnement for bedriften din. Fra 149,- per måned — ingen binding, fri tale og 5G-nett."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#F7F8FC;--surface:#FFFFFF;--dark:#0B0F1A;--dark-2:#161B2E;--blue:#2563EB;--blue-light:#3B82F6;--blue-soft:#EFF6FF;--cyan:#06B6D4;--muted:#64748B;--border:#E2E8F0;--white:#FFFFFF;--radius:14px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:72px;transition:box-shadow .3s;}
+nav.scrolled{box-shadow:0 2px 24px rgba(11,15,26,.08);}
+.nav-logo{font-size:1.55rem;font-weight:800;color:var(--dark);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem;}
+.nav-logo span{color:var(--blue);}
+.nav-logo-dot{width:8px;height:8px;background:var(--cyan);border-radius:50%;margin-bottom:2px;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--muted);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--dark);}
+.nav-actions{display:flex;align-items:center;gap:1rem;}
+.btn-nav-ghost{font-size:.85rem;font-weight:500;color:var(--muted);padding:.5rem 1rem;}
+.btn-nav-primary{font-size:.82rem;font-weight:600;background:var(--blue);color:var(--white);padding:.6rem 1.4rem;border-radius:8px;transition:background .2s;}
+.btn-nav-primary:hover{background:var(--blue-light);}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--dark);}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--white);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:1.5rem;font-weight:600;color:var(--dark);}
+.mobile-cta{background:var(--blue);color:var(--white)!important;padding:1rem 2.5rem;border-radius:10px;font-size:1rem!important;margin-top:.5rem;}
+
+.page-hero{padding:140px 4rem 80px;background:var(--dark);position:relative;overflow:hidden;text-align:center;}
+.page-hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(37,99,235,.25) 0%,transparent 60%);pointer-events:none;}
+.page-hero-inner{max-width:700px;margin:0 auto;position:relative;z-index:1;}
+.page-tag{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.2rem;}
+.page-tag::before{content:'';width:20px;height:1px;background:var(--cyan);}
+.page-hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--white);margin-bottom:1.2rem;}
+.page-hero h1 em{font-style:normal;color:var(--cyan);}
+.page-hero p{font-size:1.05rem;color:rgba(255,255,255,.6);line-height:1.8;}
+
+.toggle-wrap{display:flex;align-items:center;gap:1rem;justify-content:center;padding:2.5rem 4rem 0;}
+.toggle-label{font-size:.88rem;font-weight:500;color:var(--muted);}
+.toggle-label.on{color:var(--dark);font-weight:600;}
+.toggle-switch{width:48px;height:26px;background:var(--border);border-radius:13px;position:relative;cursor:pointer;border:none;transition:background .2s;}
+.toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:var(--white);border-radius:50%;transition:transform .25s;box-shadow:0 1px 4px rgba(0,0,0,.2);}
+.toggle-switch.on{background:var(--blue);}
+.toggle-switch.on::after{transform:translateX(22px);}
+.save-badge{font-size:.7rem;font-weight:700;background:#DCFCE7;color:#16A34A;padding:3px 10px;border-radius:20px;}
+
+.pricing-section{padding:60px 4rem 100px;background:var(--bg);}
+.pricing-inner{max-width:1200px;margin:0 auto;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.price-card{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:2.5rem;position:relative;transition:box-shadow .25s,transform .25s;}
+.price-card:hover{box-shadow:0 12px 40px rgba(37,99,235,.12);transform:translateY(-4px);}
+.price-card.popular{background:var(--blue);border-color:var(--blue);transform:scale(1.02);}
+.price-card.popular:hover{transform:scale(1.02) translateY(-4px);box-shadow:0 20px 60px rgba(37,99,235,.35);}
+.popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--cyan);color:var(--dark);font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 14px;border-radius:20px;white-space:nowrap;}
+.card-tier{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;}
+.popular .card-tier{color:rgba(255,255,255,.6);}
+.card-price{font-size:3rem;font-weight:800;color:var(--dark);line-height:1;}
+.popular .card-price{color:var(--white);}
+.card-price span{font-size:1rem;font-weight:400;color:var(--muted);}
+.popular .card-price span{color:rgba(255,255,255,.55);}
+.card-data{font-size:1.3rem;font-weight:700;color:var(--blue);margin:.6rem 0;}
+.popular .card-data{color:rgba(255,255,255,.9);}
+.card-desc{font-size:.83rem;color:var(--muted);line-height:1.65;margin-bottom:1.5rem;}
+.popular .card-desc{color:rgba(255,255,255,.65);}
+.card-divider{height:1px;background:var(--border);margin-bottom:1.5rem;}
+.popular .card-divider{background:rgba(255,255,255,.15);}
+.card-features{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem;}
+.card-feature{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted);}
+.popular .card-feature{color:rgba(255,255,255,.85);}
+.check{width:18px;height:18px;background:var(--blue-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.popular .check{background:rgba(255,255,255,.2);}
+.check svg{width:10px;height:10px;color:var(--blue);}
+.popular .check svg{color:var(--white);}
+.btn-card{display:flex;align-items:center;justify-content:center;width:100%;padding:.95rem;font-size:.88rem;font-weight:700;border-radius:10px;border:none;cursor:pointer;transition:all .2s;}
+.btn-outline-dark{background:transparent;color:var(--blue);border:1.5px solid var(--border);}
+.btn-outline-dark:hover{background:var(--blue-soft);border-color:var(--blue);}
+.btn-solid-white{background:var(--white);color:var(--blue);box-shadow:0 4px 16px rgba(0,0,0,.15);}
+.btn-solid-white:hover{background:var(--bg);}
+
+.compare{padding:80px 4rem;background:var(--white);}
+.compare-inner{max-width:1000px;margin:0 auto;}
+.compare h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem;}
+.compare p{font-size:.95rem;color:var(--muted);margin-bottom:3rem;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:var(--dark);}
+th{padding:1rem 1.2rem;text-align:left;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+th:first-child{color:var(--white);}
+td{padding:.9rem 1.2rem;font-size:.88rem;color:var(--muted);border-bottom:1px solid var(--border);}
+td:first-child{font-weight:600;color:var(--dark);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#FAFBFF;}
+.yes{color:#16A34A;font-weight:700;}
+.no{color:#DC2626;}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;background:var(--blue-soft);color:var(--blue);padding:2px 8px;border-radius:20px;}
+
+.faq-strip{padding:80px 4rem;background:var(--bg);}
+.faq-strip-inner{max-width:700px;margin:0 auto;}
+.faq-strip h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:2.5rem;}
+.faq-item{border-bottom:1px solid var(--border);padding:1.2rem 0;}
+.faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;font-size:.95rem;font-weight:600;color:var(--dark);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'Plus Jakarta Sans',sans-serif;}
+.faq-q svg{width:18px;height:18px;color:var(--muted);transition:transform .25s;flex-shrink:0;}
+.faq-item.open .faq-q svg{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-item.open .faq-a{max-height:150px;}
+.faq-a p{font-size:.88rem;color:var(--muted);line-height:1.75;padding-top:.8rem;}
+
+footer{background:var(--dark-2);padding:4rem 4rem 2rem;border-top:1px solid rgba(255,255,255,.06);}
+.footer-top{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand{font-size:1.4rem;font-weight:800;color:var(--white);margin-bottom:1rem;}
+.footer-brand span{color:var(--blue-light);}
+.footer-tagline{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:220px;}
+.footer-col h4{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.2rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col ul a{font-size:.85rem;color:rgba(255,255,255,.5);transition:color .2s;}
+.footer-col ul a:hover{color:var(--white);}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.25);}
+.footer-links-bottom{display:flex;gap:2rem;}
+.footer-links-bottom a{font-size:.78rem;color:rgba(255,255,255,.3);transition:color .2s;}
+.footer-links-bottom a:hover{color:rgba(255,255,255,.6);}
+
+@media(max-width:768px){
+  nav{padding:0 1.5rem;}
+  .nav-links,.nav-actions{display:none;}
+  .burger{display:flex;}
+  .page-hero{padding:110px 1.5rem 60px;}
+  .toggle-wrap{padding:2rem 1.5rem 0;}
+  .pricing-section{padding:40px 1.5rem 70px;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .price-card.popular{transform:none;}
+  .compare,.faq-strip{padding:60px 1.5rem;}
+  .footer-top{grid-template-columns:1fr;gap:2rem;}
+  footer{padding:3rem 1.5rem 1.5rem;}
+  table{font-size:.8rem;}
+  th,td{padding:.7rem .8rem;}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Phone<span>More</span><div class="nav-logo-dot"></div></a>
+  <ul class="nav-links">
+    <li><a href="tjenester.html">Tjenester</a></li>
+    <li><a href="abonnement.html" class="active">Abonnement</a></li>
+    <li><a href="dekning.html">Dekning</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="om-oss.html">Om oss</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn-nav-ghost" href="#">Logg inn</a>
+    <a class="btn-nav-primary" href="om-oss.html#kontakt">Kontakt oss</a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="tjenester.html">Tjenester</a>
+  <a href="abonnement.html">Abonnement</a>
+  <a href="dekning.html">Dekning</a>
+  <a href="faq.html">FAQ</a>
+  <a href="om-oss.html">Om oss</a>
+  <a href="om-oss.html#kontakt" class="mobile-cta">Kontakt oss</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-tag">Abonnement</div>
+    <h1>Enkel prising.<br/><em>Ingen overraskelser.</em></h1>
+    <p>Alle abonnement inkluderer fri tale, SMS og 5G-nett. Ingen binding — si opp eller bytt når du vil.</p>
+  </div>
+</div>
+
+<div class="toggle-wrap">
+  <span class="toggle-label on" id="lbl-monthly">Månedlig</span>
+  <button class="toggle-switch" id="billingToggle" onclick="toggleBilling()"></button>
+  <span class="toggle-label" id="lbl-yearly">Årlig</span>
+  <span class="save-badge">Spar 20%</span>
+</div>
+
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="card-tier">Start</div>
+        <div class="card-price" id="p1">149<span>,-/mnd</span></div>
+        <div class="card-data">10 GB</div>
+        <p class="card-desc">For enkeltpersoner og småbedrifter med moderat databehov og enkel administrasjon.</p>
+        <div class="card-divider"></div>
+        <div class="card-features">
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>10 GB data i Norge</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Fri tale og SMS</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>5 GB EU/EØS roaming</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>4G/5G nett</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>E-postsupport</div>
+        </div>
+        <a href="om-oss.html#kontakt" class="btn-card btn-outline-dark">Kom i gang</a>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">Mest populær</div>
+        <div class="card-tier">Business+</div>
+        <div class="card-price" id="p2">299<span>,-/mnd</span></div>
+        <div class="card-data">Ubegrenset</div>
+        <p class="card-desc">Ubegrenset data, prioritert 5G og dedikert bedriftssupport for aktive brukere.</p>
+        <div class="card-divider"></div>
+        <div class="card-features">
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Ubegrenset data i Norge</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Fri tale og SMS</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>20 GB EU/EØS roaming</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>5G prioritet</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Dedikert supportlinje</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Bedriftsportal inkludert</div>
+        </div>
+        <a href="om-oss.html#kontakt" class="btn-card btn-solid-white">Velg Business+</a>
+      </div>
+      <div class="price-card">
+        <div class="card-tier">Enterprise</div>
+        <div class="card-price">Tilbud<span> på forespørsel</span></div>
+        <div class="card-data">Skreddersydd</div>
+        <p class="card-desc">For store bedrifter med spesielle krav til sikkerhet, integrasjoner og avtalevilkår.</p>
+        <div class="card-divider"></div>
+        <div class="card-features">
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Alt i Business+</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Ubegrenset globalt roaming</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Fast kontaktperson</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>SLA-avtale (99,9% oppetid)</div>
+          <div class="card-feature"><div class="check"><svg fill="none" viewBox="0 0 10 10" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>API og Teams-integrasjon</div>
+        </div>
+        <a href="om-oss.html#kontakt" class="btn-card btn-outline-dark">Kontakt salg</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:2rem;">* Alle priser ekskl. mva. Ingen bindingstid — si opp når som helst.</p>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="compare-inner">
+    <h2>Sammenlign pakkene</h2>
+    <p>Finn den pakken som passer best for din bedrift.</p>
+    <table>
+      <thead><tr><th>Funksjon</th><th>Start</th><th>Business+</th><th>Enterprise</th></tr></thead>
+      <tbody>
+        <tr><td>Data i Norge</td><td>10 GB</td><td>Ubegrenset</td><td>Ubegrenset</td></tr>
+        <tr><td>Tale og SMS</td><td class="yes">✓ Fri</td><td class="yes">✓ Fri</td><td class="yes">✓ Fri</td></tr>
+        <tr><td>EU/EØS roaming</td><td>5 GB</td><td>20 GB</td><td>Ubegrenset</td></tr>
+        <tr><td>Globalt roaming</td><td class="no">✗</td><td><span class="pill">Tillegg</span></td><td class="yes">✓ Inkludert</td></tr>
+        <tr><td>5G prioritet</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>eSIM</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Bedriftsportal</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Teams-integrasjon</td><td class="no">✗</td><td><span class="pill">Tillegg</span></td><td class="yes">✓ Inkludert</td></tr>
+        <tr><td>Support</td><td>E-post</td><td>Telefon 24/7</td><td>Dedikert kontakt</td></tr>
+        <tr><td>SLA</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓ 99,9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="faq-strip">
+  <div class="faq-strip-inner">
+    <h2>Spørsmål om abonnement?</h2>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Er det bindingstid? <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-a"><p>Ingen bindingstid. Du kan si opp eller bytte abonnement fra måned til måned uten ekstra kostnader.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Kan jeg beholde nummeret mitt? <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-a"><p>Ja, vi porterer nummeret ditt gratis. Prosessen tar 1–3 virkedager og du er aldri uten dekning underveis.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Kan jeg ha flere SIM-kort på én konto? <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-a"><p>Ja, ingen øvre grense. Fra 10 SIM-kort får du volumrabatt. Kontakt oss for pris ved større bestillinger.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Hva skjer når datakvoten er brukt opp? <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div class="faq-a"><p>På Start-pakken senkes hastigheten til 1 Mbps. Du kan kjøpe ekstra data eller oppgradere til Business+ med ubegrenset data.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">Phone<span>More</span></div><p class="footer-tagline">Mobilabonnement for norske bedrifter — enkelt, fleksibelt og rimelig.</p></div>
+    <div class="footer-col"><h4>Produkter</h4><ul><li><a href="abonnement.html">Abonnement</a></li><li><a href="tjenester.html">Tjenester</a></li><li><a href="dekning.html">Dekning</a></li></ul></div>
+    <div class="footer-col"><h4>Selskap</h4><ul><li><a href="om-oss.html">Om PhoneMore</a></li><li><a href="om-oss.html#kontakt">Kontakt</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="#">Personvern</a></li><li><a href="#">Vilkår</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 PhoneMore AS · Org.nr. 123 456 789</div>
+    <div class="footer-links-bottom"><a href="#">Personvern</a><a href="#">Vilkår</a></div>
+  </div>
+</footer>
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>20),{passive:true});
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open')));
+let yearly=false;
+function toggleBilling(){
+  yearly=!yearly;
+  document.getElementById('billingToggle').classList.toggle('on',yearly);
+  document.getElementById('lbl-monthly').classList.toggle('on',!yearly);
+  document.getElementById('lbl-yearly').classList.toggle('on',yearly);
+  document.getElementById('p1').innerHTML=(yearly?'119':'149')+'<span>,-/mnd</span>';
+  document.getElementById('p2').innerHTML=(yearly?'239':'299')+'<span>,-/mnd</span>';
+}
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const was=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!was)item.classList.add('open');
+}
+</script>
+</body>
+</html>

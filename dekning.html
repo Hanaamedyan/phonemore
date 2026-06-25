@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dekning — PhoneMore</title>
+<meta name="description" content="PhoneMore kjører på Norges best utbygde mobilnett med 99% befolkningsdekning og 5G i over 50 byer."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#F7F8FC;--surface:#FFFFFF;--dark:#0B0F1A;--dark-2:#161B2E;--blue:#2563EB;--blue-light:#3B82F6;--blue-soft:#EFF6FF;--cyan:#06B6D4;--muted:#64748B;--border:#E2E8F0;--white:#FFFFFF;--radius:14px;--green:#16A34A;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:72px;transition:box-shadow .3s;}
+nav.scrolled{box-shadow:0 2px 24px rgba(11,15,26,.08);}
+.nav-logo{font-size:1.55rem;font-weight:800;color:var(--dark);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem;}
+.nav-logo span{color:var(--blue);}
+.nav-logo-dot{width:8px;height:8px;background:var(--cyan);border-radius:50%;margin-bottom:2px;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--muted);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--dark);}
+.nav-actions{display:flex;align-items:center;gap:1rem;}
+.btn-nav-ghost{font-size:.85rem;font-weight:500;color:var(--muted);padding:.5rem 1rem;}
+.btn-nav-primary{font-size:.82rem;font-weight:600;background:var(--blue);color:var(--white);padding:.6rem 1.4rem;border-radius:8px;transition:background .2s;}
+.btn-nav-primary:hover{background:var(--blue-light);}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--dark);}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--white);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:1.5rem;font-weight:600;color:var(--dark);}
+.mobile-cta{background:var(--blue);color:var(--white)!important;padding:1rem 2.5rem;border-radius:10px;font-size:1rem!important;margin-top:.5rem;}
+
+.page-hero{padding:140px 4rem 80px;background:var(--dark);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,.2) 0%,transparent 60%);pointer-events:none;}
+.page-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.page-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.2rem;}
+.page-tag::before{content:'';width:20px;height:1px;background:var(--cyan);}
+.page-hero h1{font-size:clamp(2.5rem,4.5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--white);margin-bottom:1.2rem;}
+.page-hero h1 em{font-style:normal;color:var(--cyan);}
+.page-hero p{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.8;}
+.hero-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.hero-stat-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;}
+.hero-stat-num{font-size:2.2rem;font-weight:800;color:var(--white);line-height:1;}
+.hero-stat-num em{font-style:normal;color:var(--cyan);}
+.hero-stat-label{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:.3rem;}
+
+.section-label{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem;}
+.section-label::before{content:'';width:18px;height:2px;background:var(--blue);border-radius:2px;}
+.section-h{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--dark);}
+.section-h em{font-style:normal;color:var(--blue);}
+
+.coverage-types{padding:80px 4rem;background:var(--white);}
+.coverage-types-inner{max-width:1200px;margin:0 auto;}
+.types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.type-card{border-radius:var(--radius);padding:2rem;border:1px solid var(--border);position:relative;overflow:hidden;}
+.type-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.type-5g::before{background:var(--blue);}
+.type-4g::before{background:var(--cyan);}
+.type-roam::before{background:var(--green);}
+.type-tag{font-size:.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:1.2rem;}
+.tag-5g{background:var(--blue-soft);color:var(--blue);}
+.tag-4g{background:#ECFEFF;color:#0891B2;}
+.tag-roam{background:#F0FDF4;color:var(--green);}
+.type-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.6rem;}
+.type-card p{font-size:.88rem;color:var(--muted);line-height:1.7;}
+
+.map-section{padding:80px 4rem;background:var(--bg);}
+.map-section-inner{max-width:1200px;margin:0 auto;}
+.map-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:2rem;}
+.map-legend{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;color:var(--muted);}
+.legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.legend-5g{background:var(--blue);}
+.legend-4g{background:#0891B2;}
+#coverage-map{
+  width:100%;height:520px;border-radius:var(--radius);
+  border:1px solid var(--border);
+  box-shadow:0 4px 32px rgba(11,15,26,.08);
+  overflow:hidden;
+  z-index:1;
+}
+.map-note{font-size:.78rem;color:var(--muted);margin-top:1rem;text-align:center;}
+
+/* Leaflet popup customisation */
+.leaflet-popup-content-wrapper{border-radius:10px !important;box-shadow:0 8px 32px rgba(11,15,26,.18) !important;border:none !important;padding:0 !important;}
+.leaflet-popup-content{margin:0 !important;}
+.pm-popup{padding:14px 18px;font-family:'Plus Jakarta Sans',sans-serif;}
+.pm-popup-city{font-size:.95rem;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.pm-popup-tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:20px;}
+.pm-popup-tag.g5{background:var(--blue-soft);color:var(--blue);}
+.pm-popup-tag.g4{background:#ECFEFF;color:#0891B2;}
+.pm-popup-speed{font-size:.78rem;color:var(--muted);margin-top:4px;}
+.leaflet-popup-tip-container{display:none;}
+
+.cities{padding:40px 4rem 80px;background:var(--bg);}
+.cities-inner{max-width:1200px;margin:0 auto;}
+.cities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:2rem;border:1px solid var(--border);}
+.city-card{background:var(--white);padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.city-name{font-size:.9rem;font-weight:600;color:var(--dark);}
+.city-type{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:20px;}
+.ct-5g{background:var(--blue-soft);color:var(--blue);}
+.ct-4g{background:#ECFEFF;color:#0891B2;}
+.dot-green{width:8px;height:8px;background:#22C55E;border-radius:50%;box-shadow:0 0 6px #22C55E;}
+
+.roaming{padding:80px 4rem;background:var(--dark);}
+.roaming-inner{max-width:1200px;margin:0 auto;}
+.roaming-inner .section-h{color:var(--white);}
+.roaming-inner .section-label{color:var(--cyan);}
+.roaming-inner .section-label::before{background:var(--cyan);}
+.roaming-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.roaming-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:1.8rem;}
+.roaming-card h3{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.5rem;}
+.roaming-card p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.65;}
+.roaming-price{font-size:1.4rem;font-weight:800;color:var(--cyan);margin-top:.8rem;}
+
+footer{background:var(--dark-2);padding:4rem 4rem 2rem;border-top:1px solid rgba(255,255,255,.06);}
+.footer-top{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand{font-size:1.4rem;font-weight:800;color:var(--white);margin-bottom:1rem;}
+.footer-brand span{color:var(--blue-light);}
+.footer-tagline{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:220px;}
+.footer-col h4{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.2rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col ul a{font-size:.85rem;color:rgba(255,255,255,.5);transition:color .2s;}
+.footer-col ul a:hover{color:var(--white);}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.25);}
+.footer-links-bottom{display:flex;gap:2rem;}
+.footer-links-bottom a{font-size:.78rem;color:rgba(255,255,255,.3);transition:color .2s;}
+
+@media(max-width:768px){
+  nav{padding:0 1.5rem;}
+  .nav-links,.nav-actions{display:none;}
+  .burger{display:flex;}
+  .page-hero{padding:110px 1.5rem 60px;}
+  .page-hero-inner{grid-template-columns:1fr;}
+  .hero-stats-grid{grid-template-columns:1fr 1fr;}
+  .coverage-types,.map-section,.cities,.roaming{padding:60px 1.5rem;}
+  .cities{padding:20px 1.5rem 60px;}
+  .types-grid,.roaming-grid{grid-template-columns:1fr;}
+  .cities-grid{grid-template-columns:1fr 1fr;}
+  #coverage-map{height:380px;}
+  .map-header{flex-direction:column;align-items:flex-start;}
+  .footer-top{grid-template-columns:1fr;gap:2rem;}
+  footer{padding:3rem 1.5rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Phone<span>More</span><div class="nav-logo-dot"></div></a>
+  <ul class="nav-links">
+    <li><a href="tjenester.html">Tjenester</a></li>
+    <li><a href="abonnement.html">Abonnement</a></li>
+    <li><a href="dekning.html" class="active">Dekning</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="om-oss.html">Om oss</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn-nav-ghost" href="#">Logg inn</a>
+    <a class="btn-nav-primary" href="abonnement.html">Se abonnement</a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="tjenester.html">Tjenester</a><a href="abonnement.html">Abonnement</a><a href="dekning.html">Dekning</a><a href="faq.html">FAQ</a><a href="om-oss.html">Om oss</a>
+  <a href="abonnement.html" class="mobile-cta">Se abonnement</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <div class="page-tag">Dekning</div>
+      <h1>Norges beste<br/><em>mobilnett</em></h1>
+      <p>Vi kjører på landets mest utbygde nett — med 5G tilgjengelig i alle større byer og 99% befolkningsdekning i hele Norge.</p>
+    </div>
+    <div class="hero-stats-grid">
+      <div class="hero-stat-box"><div class="hero-stat-num">99<em>%</em></div><div class="hero-stat-label">Befolkningsdekning</div></div>
+      <div class="hero-stat-box"><div class="hero-stat-num">50<em>+</em></div><div class="hero-stat-label">Byer med 5G</div></div>
+      <div class="hero-stat-box"><div class="hero-stat-num">100<em>+</em></div><div class="hero-stat-label">Roaming-land</div></div>
+      <div class="hero-stat-box"><div class="hero-stat-num">24<em>/7</em></div><div class="hero-stat-label">Nettovervåking</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="coverage-types">
+  <div class="coverage-types-inner">
+    <div class="section-label">Netttyper</div>
+    <h2 class="section-h">Alltid <em>best mulig</em> forbindelse</h2>
+    <div class="types-grid">
+      <div class="type-card type-5g">
+        <span class="type-tag tag-5g">5G</span>
+        <h3>5G — Neste generasjon</h3>
+        <p>Tilgjengelig i Oslo, Bergen, Trondheim, Stavanger, Tromsø og 45+ andre byer. Hastigheter opp til 1 Gbps. Lav latens for krevende applikasjoner.</p>
+      </div>
+      <div class="type-card type-4g">
+        <span class="type-tag tag-4g">4G+</span>
+        <h3>4G LTE — Full dekning</h3>
+        <p>Dekning i hele Norge — inkludert fjell, kyst og distrikt. Automatisk overgang fra 5G der dekning ikke er tilgjengelig. Hastigheter opp til 300 Mbps.</p>
+      </div>
+      <div class="type-card type-roam">
+        <span class="type-tag" style="background:#F0FDF4;color:#16A34A;">Roaming</span>
+        <h3>Internasjonal dekning</h3>
+        <p>Ring og bruk data i over 100 land. EU/EØS inkludert i alle pakker. Utvidet roaming tilgjengelig som tillegg for bedrifter med globale ansatte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="map-section-inner">
+    <div class="map-header">
+      <div>
+        <div class="section-label">Dekningskart</div>
+        <h2 class="section-h">Se dekning <em>der du er</em></h2>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot legend-5g"></div>5G</div>
+        <div class="legend-item"><div class="legend-dot legend-4g"></div>4G+</div>
+      </div>
+    </div>
+    <div id="coverage-map"></div>
+    <p class="map-note">Klikk på en by for detaljer · 5G rulles ut kontinuerlig</p>
+  </div>
+</section>
+
+<section class="cities">
+  <div class="cities-inner">
+    <div class="section-label">Byer med 5G</div>
+    <h2 class="section-h">5G der du <em>jobber</em></h2>
+    <div class="cities-grid">
+      <div class="city-card"><span class="city-name">Oslo</span><span class="city-type ct-5g">5G</span></div>
+      <div class="city-card"><span class="city-name">Bergen</span><span class="city-type ct-5g">5G</span></div>
+      <div class="city-card"><span class="city-name">Trondheim</span><span class="city-type ct-5g">5G</span></div>
+      <div class="city-card"><span class="city-name">Stavanger</span><span class="city-type ct-5g">5G</span></div>
+      <div class="city-card"><span class="city-name">Tromsø</span><span class="city-type ct-5g">5G</span></div>
+      <div class="city-card"><span class="city-name">Drammen</span><span class="city-type ct-5g">5G</span></div>
+      <div class="city-card"><span class="city-name">Fredrikstad</span><span class="city-type ct-5g">5G</span></div>
+      <div class="city-card"><span class="city-name">Kristiansand</span><span class="city-type ct-5g">5G</span></div>
+      <div class="city-card"><span class="city-name">Ålesund</span><span class="city-type ct-4g">4G+</span></div>
+      <div class="city-card"><span class="city-name">Bodø</span><span class="city-type ct-4g">4G+</span></div>
+      <div class="city-card"><span class="city-name">Haugesund</span><span class="city-type ct-4g">4G+</span></div>
+      <div class="city-card"><span class="city-name">Molde</span><span class="city-type ct-4g">4G+</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="roaming">
+  <div class="roaming-inner">
+    <div class="section-label">Internasjonal dekning</div>
+    <h2 class="section-h">Jobb fra hele <em>verden</em></h2>
+    <div class="roaming-grid">
+      <div class="roaming-card"><h3>EU / EØS</h3><p>Inkludert i alle pakker. Ring, SMS og data som hjemme i alle 30 EU/EØS-land. Start: 5 GB, Business+: 20 GB per måned.</p><div class="roaming-price">Inkludert</div></div>
+      <div class="roaming-card"><h3>USA, Canada, Australia</h3><p>Utvidet roaming i de mest populære reisemålene. Fast dagspris eller månedspakke for hyppige reisende.</p><div class="roaming-price">Fra 49,-/dag</div></div>
+      <div class="roaming-card"><h3>Asia, Afrika, Sør-Amerika</h3><p>Dekning i over 70 land utenfor EU/EØS. Sjekk dekning for et spesifikt land via vår portal eller kontakt support.</p><div class="roaming-price">Fra 79,-/dag</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">Phone<span>More</span></div><p class="footer-tagline">Mobilabonnement for norske bedrifter — enkelt, fleksibelt og rimelig.</p></div>
+    <div class="footer-col"><h4>Produkter</h4><ul><li><a href="abonnement.html">Abonnement</a></li><li><a href="tjenester.html">Tjenester</a></li><li><a href="dekning.html">Dekning</a></li></ul></div>
+    <div class="footer-col"><h4>Selskap</h4><ul><li><a href="om-oss.html">Om PhoneMore</a></li><li><a href="om-oss.html#kontakt">Kontakt</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="#">Personvern</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 PhoneMore AS · Org.nr. 123 456 789</div>
+    <div class="footer-links-bottom"><a href="#">Personvern</a><a href="#">Vilkår</a></div>
+  </div>
+</footer>
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>20),{passive:true});
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open')));
+
+// ── COVERAGE MAP ──
+const map = L.map('coverage-map', {
+  center: [65.5, 15.5],
+  zoom: 5,
+  zoomControl: true,
+  scrollWheelZoom: false
+});
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/">CARTO</a>',
+  maxZoom: 19
+}).addTo(map);
+
+const icon5g = L.divIcon({
+  className: '',
+  html: '<div style="width:16px;height:16px;background:#2563EB;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(37,99,235,.5)"></div>',
+  iconSize: [16,16], iconAnchor: [8,8]
+});
+const icon4g = L.divIcon({
+  className: '',
+  html: '<div style="width:14px;height:14px;background:#0891B2;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(8,145,178,.4)"></div>',
+  iconSize: [14,14], iconAnchor: [7,7]
+});
+
+const cities = [
+  { name:'Oslo',        lat:59.913,  lng:10.740,  type:'5g', speed:'Opp til 1 Gbps' },
+  { name:'Bergen',      lat:60.391,  lng:5.322,   type:'5g', speed:'Opp til 1 Gbps' },
+  { name:'Trondheim',   lat:63.430,  lng:10.395,  type:'5g', speed:'Opp til 1 Gbps' },
+  { name:'Stavanger',   lat:58.970,  lng:5.733,   type:'5g', speed:'Opp til 800 Mbps' },
+  { name:'Tromsø',      lat:69.649,  lng:18.956,  type:'5g', speed:'Opp til 600 Mbps' },
+  { name:'Drammen',     lat:59.744,  lng:10.204,  type:'5g', speed:'Opp til 800 Mbps' },
+  { name:'Fredrikstad', lat:59.211,  lng:10.930,  type:'5g', speed:'Opp til 600 Mbps' },
+  { name:'Kristiansand',lat:58.147,  lng:7.995,   type:'5g', speed:'Opp til 600 Mbps' },
+  { name:'Sandnes',     lat:58.853,  lng:5.735,   type:'5g', speed:'Opp til 600 Mbps' },
+  { name:'Sarpsborg',   lat:59.284,  lng:11.109,  type:'5g', speed:'Opp til 500 Mbps' },
+  { name:'Ålesund',     lat:62.472,  lng:6.150,   type:'4g', speed:'Opp til 300 Mbps' },
+  { name:'Bodø',        lat:67.280,  lng:14.405,  type:'4g', speed:'Opp til 300 Mbps' },
+  { name:'Haugesund',   lat:59.414,  lng:5.268,   type:'4g', speed:'Opp til 300 Mbps' },
+  { name:'Molde',       lat:62.738,  lng:7.158,   type:'4g', speed:'Opp til 250 Mbps' },
+  { name:'Tønsberg',    lat:59.267,  lng:10.408,  type:'4g', speed:'Opp til 300 Mbps' },
+  { name:'Skien',       lat:59.209,  lng:9.607,   type:'4g', speed:'Opp til 300 Mbps' },
+  { name:'Arendal',     lat:58.462,  lng:8.772,   type:'4g', speed:'Opp til 250 Mbps' },
+  { name:'Harstad',     lat:68.799,  lng:16.541,  type:'4g', speed:'Opp til 200 Mbps' },
+  { name:'Gjøvik',      lat:60.795,  lng:10.692,  type:'4g', speed:'Opp til 250 Mbps' },
+  { name:'Alta',        lat:69.970,  lng:23.271,  type:'4g', speed:'Opp til 150 Mbps' },
+];
+
+cities.forEach(c => {
+  const ic = c.type === '5g' ? icon5g : icon4g;
+  const tag = c.type === '5g'
+    ? '<span class="pm-popup-tag g5">5G</span>'
+    : '<span class="pm-popup-tag g4">4G+</span>';
+  const popup = `<div class="pm-popup">
+    <div class="pm-popup-city">${c.name}</div>
+    ${tag}
+    <div class="pm-popup-speed">${c.speed}</div>
+  </div>`;
+  L.marker([c.lat, c.lng], { icon: ic })
+    .addTo(map)
+    .bindPopup(popup, { maxWidth: 200, closeButton: false });
+});
+</script>
+</body>
+</html>

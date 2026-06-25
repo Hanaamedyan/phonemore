@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Om oss — PhoneMore</title>
+<meta name="description" content="PhoneMore er et norsk mobilselskap som gir bedrifter fleksible og rimelige mobilabonnement med Norges beste dekning og 24/7 support."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#F7F8FC;--surface:#FFFFFF;--dark:#0B0F1A;--dark-2:#161B2E;--blue:#2563EB;--blue-light:#3B82F6;--blue-soft:#EFF6FF;--cyan:#06B6D4;--muted:#64748B;--border:#E2E8F0;--white:#FFFFFF;--radius:14px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:72px;transition:box-shadow .3s;}
+nav.scrolled{box-shadow:0 2px 24px rgba(11,15,26,.08);}
+.nav-logo{font-size:1.55rem;font-weight:800;color:var(--dark);letter-spacing:-.02em;display:flex;align-items:center;gap:.5rem;}
+.nav-logo span{color:var(--blue);}
+.nav-logo-dot{width:8px;height:8px;background:var(--cyan);border-radius:50%;margin-bottom:2px;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--muted);transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--dark);}
+.nav-actions{display:flex;align-items:center;gap:1rem;}
+.btn-nav-ghost{font-size:.85rem;font-weight:500;color:var(--muted);padding:.5rem 1rem;}
+.btn-nav-primary{font-size:.82rem;font-weight:600;background:var(--blue);color:var(--white);padding:.6rem 1.4rem;border-radius:8px;transition:background .2s;}
+.btn-nav-primary:hover{background:var(--blue-light);}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+.burger span{display:block;width:22px;height:1.5px;background:var(--dark);}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--white);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:1.5rem;font-weight:600;color:var(--dark);}
+.mobile-cta{background:var(--blue);color:var(--white)!important;padding:1rem 2.5rem;border-radius:10px;font-size:1rem!important;margin-top:.5rem;}
+
+.page-hero{padding:140px 4rem 80px;background:var(--dark);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(37,99,235,.3) 0%,transparent 60%);pointer-events:none;}
+.page-hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1;}
+.page-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:1.2rem;}
+.page-tag::before{content:'';width:20px;height:1px;background:var(--cyan);}
+.page-hero h1{font-size:clamp(2.5rem,4.5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--white);margin-bottom:1.2rem;}
+.page-hero h1 em{font-style:normal;color:var(--cyan);}
+.page-hero p{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.85;}
+.hero-quote{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--cyan);border-radius:0 12px 12px 0;padding:1.5rem 2rem;font-size:1rem;font-style:italic;color:rgba(255,255,255,.7);line-height:1.7;}
+
+.section-label{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:1rem;}
+.section-label::before{content:'';width:18px;height:2px;background:var(--blue);border-radius:2px;}
+.section-h{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;color:var(--dark);}
+.section-h em{font-style:normal;color:var(--blue);}
+
+.story{padding:80px 4rem;background:var(--white);}
+.story-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.story-text p{font-size:.97rem;color:var(--muted);line-height:1.85;margin-bottom:1.2rem;}
+.story-text strong{color:var(--dark);}
+.story-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.story-stat{background:var(--bg);border-radius:var(--radius);padding:1.5rem;border:1px solid var(--border);}
+.story-stat-num{font-size:2.2rem;font-weight:800;color:var(--blue);line-height:1;margin-bottom:.3rem;}
+.story-stat-label{font-size:.78rem;color:var(--muted);}
+
+.values{padding:80px 4rem;background:var(--bg);}
+.values-inner{max-width:1200px;margin:0 auto;}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.value-card{background:var(--white);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);}
+.value-num{font-size:3rem;font-weight:800;color:var(--blue);opacity:.1;line-height:1;margin-bottom:.8rem;}
+.value-card h3{font-size:1rem;font-weight:700;margin-bottom:.5rem;}
+.value-card p{font-size:.88rem;color:var(--muted);line-height:1.7;}
+
+.contact-section{padding:80px 4rem;background:var(--white);}
+.contact-section-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;}
+.contact-info h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:1rem;}
+.contact-info p{font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;}
+.contact-details{display:flex;flex-direction:column;gap:1rem;}
+.contact-detail{display:flex;align-items:center;gap:.75rem;font-size:.9rem;}
+.contact-detail svg{width:18px;height:18px;color:var(--blue);flex-shrink:0;}
+.contact-detail a{color:var(--blue);font-weight:500;}
+.contact-form{background:var(--bg);border-radius:var(--radius);padding:2.5rem;border:1px solid var(--border);}
+.contact-form h3{font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;}
+.form-group{margin-bottom:1rem;}
+.form-label{display:block;font-size:.78rem;font-weight:600;color:var(--dark);margin-bottom:.4rem;}
+.form-input{width:100%;padding:.8rem 1rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem;font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:var(--dark);outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:var(--blue);}
+textarea.form-input{height:110px;resize:vertical;}
+.btn-submit{width:100%;padding:1rem;background:var(--blue);color:var(--white);font-size:.9rem;font-weight:700;border:none;border-radius:10px;cursor:pointer;transition:background .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-submit:hover{background:var(--blue-light);}
+.form-note{font-size:.75rem;color:var(--muted);margin-top:.8rem;text-align:center;}
+
+footer{background:var(--dark-2);padding:4rem 4rem 2rem;border-top:1px solid rgba(255,255,255,.06);}
+.footer-top{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand{font-size:1.4rem;font-weight:800;color:var(--white);margin-bottom:1rem;}
+.footer-brand span{color:var(--blue-light);}
+.footer-tagline{font-size:.85rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:220px;}
+.footer-col h4{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:1.2rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.footer-col ul a{font-size:.85rem;color:rgba(255,255,255,.5);transition:color .2s;}
+.footer-col ul a:hover{color:var(--white);}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.25);}
+.footer-links-bottom{display:flex;gap:2rem;}
+.footer-links-bottom a{font-size:.78rem;color:rgba(255,255,255,.3);transition:color .2s;}
+
+@media(max-width:768px){
+  nav{padding:0 1.5rem;}
+  .nav-links,.nav-actions{display:none;}
+  .burger{display:flex;}
+  .page-hero{padding:110px 1.5rem 60px;}
+  .page-hero-inner{grid-template-columns:1fr;}
+  .story,.values,.contact-section{padding:60px 1.5rem;}
+  .story-inner,.contact-section-inner{grid-template-columns:1fr;}
+  .values-grid,.story-stats{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr;gap:2rem;}
+  footer{padding:3rem 1.5rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo">Phone<span>More</span><div class="nav-logo-dot"></div></a>
+  <ul class="nav-links">
+    <li><a href="tjenester.html">Tjenester</a></li>
+    <li><a href="abonnement.html">Abonnement</a></li>
+    <li><a href="dekning.html">Dekning</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="om-oss.html" class="active">Om oss</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn-nav-ghost" href="#">Logg inn</a>
+    <a class="btn-nav-primary" href="abonnement.html">Se abonnement</a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="tjenester.html">Tjenester</a><a href="abonnement.html">Abonnement</a><a href="dekning.html">Dekning</a><a href="faq.html">FAQ</a><a href="om-oss.html">Om oss</a>
+  <a href="abonnement.html" class="mobile-cta">Se abonnement</a>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div>
+      <div class="page-tag">Om oss</div>
+      <h1>Vi gjør mobil<br/>enkelt for <em>bedrifter</em></h1>
+      <p>PhoneMore ble startet med ett mål: gi norske bedrifter fleksible, rimelige og pålitelige mobilabonnement — uten unødvendig kompleksitet.</p>
+    </div>
+    <div class="hero-quote">«Vi tror bedrifter fortjener mobilabonnement som bare fungerer — uten binding, uten skjulte kostnader og med support som faktisk svarer.»<br/><br/><strong style="color:rgba(255,255,255,.8);font-style:normal;">— Grunnleggerne av PhoneMore</strong></div>
+  </div>
+</div>
+
+<section class="story">
+  <div class="story-inner">
+    <div class="story-text">
+      <div class="section-label">Vår historie</div>
+      <h2 class="section-h" style="margin-bottom:1.5rem;">Startet av <em>frustrasjon</em></h2>
+      <p>PhoneMore ble grunnlagt i 2022 av et team med bakgrunn fra telekombransjen. Vi hadde sett på nært hold hvordan bedrifter ble låst inn i dyre, rigide avtaler med dårlig support og uforståelige fakturaer.</p>
+      <p>Vi visste at det gikk an å gjøre det bedre. <strong>Mer fleksibilitet. Bedre priser. Ekte support.</strong> Det er det PhoneMore handler om.</p>
+      <p>I dag betjener vi over 500 norske bedrifter — fra frisørsalonger og rørleggere til konsulentselskaper og logistikkfirmaer. Felles for alle er at de vil ha mobilabonnement som bare fungerer.</p>
+    </div>
+    <div class="story-stats">
+      <div class="story-stat"><div class="story-stat-num">500+</div><div class="story-stat-label">Bedriftskunder</div></div>
+      <div class="story-stat"><div class="story-stat-num">3000+</div><div class="story-stat-label">Aktive SIM-kort</div></div>
+      <div class="story-stat"><div class="story-stat-num">99%</div><div class="story-stat-label">Kundetilfredshet</div></div>
+      <div class="story-stat"><div class="story-stat-num">2022</div><div class="story-stat-label">Etablert</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="values-inner">
+    <div class="section-label">Verdier</div>
+    <h2 class="section-h">Det vi <em>tror på</em></h2>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-num">01</div><h3>Ærlighet</h3><p>Ingen skjulte kostnader, ingen bindingstid, ingen villedende pakker. Det du ser er det du betaler — alltid.</p></div>
+      <div class="value-card"><div class="value-num">02</div><h3>Tilgjengelighet</h3><p>24/7 support er ikke bare et løfte for oss — det er en forpliktelse. Vi svarer når du trenger oss, ikke bare i kontortiden.</p></div>
+      <div class="value-card"><div class="value-num">03</div><h3>Enkelhet</h3><p>Mobilabonnement skal ikke kreve en jurist for å forstå. Vi holder det enkelt — fra valg av pakke til mottak av faktura.</p></div>
+      <div class="value-card"><div class="value-num">04</div><h3>Fleksibilitet</h3><p>Bedrifter vokser og endrer seg. Våre abonnement vokser med deg — uten ekstra kostnader for å bytte eller skalere.</p></div>
+      <div class="value-card"><div class="value-num">05</div><h3>Kvalitet</h3><p>Vi kompromisser aldri på nettverkskvalitet. Du får alltid Norges best utbygde nett — uansett hvilken pakke du velger.</p></div>
+      <div class="value-card"><div class="value-num">06</div><h3>Bærekraft</h3><p>Vi jobber aktivt for å redusere klimaavtrykket i bransjen — fra eSIM som erstatter plastikkort til grønne driftsavtaler.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="kontakt">
+  <div class="contact-section-inner">
+    <div class="contact-info">
+      <div class="section-label">Kontakt oss</div>
+      <h2>La oss finne riktig løsning for deg</h2>
+      <p>Fyll ut skjemaet eller kontakt oss direkte. Vi svarer innen én virkedag med et uforpliktende tilbud tilpasset din bedrift.</p>
+      <div class="contact-details">
+        <div class="contact-detail"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><span><a href="tel:22000000">22 00 00 00</a> — Man–fre 08–17, Support 24/7</span></div>
+        <div class="contact-detail"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span><a href="mailto:hei@phonemore.no">hei@phonemore.no</a></span></div>
+        <div class="contact-detail"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Storgata 12, 0184 Oslo · Org.nr. 123 456 789</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send oss en henvendelse</h3>
+      <div class="form-group"><label class="form-label">Fullt navn</label><input class="form-input" type="text" placeholder="Ditt navn"/></div>
+      <div class="form-group"><label class="form-label">Bedriftsnavn</label><input class="form-input" type="text" placeholder="Din bedrift AS"/></div>
+      <div class="form-group"><label class="form-label">E-postadresse</label><input class="form-input" type="email" placeholder="din@epost.no"/></div>
+      <div class="form-group"><label class="form-label">Telefonnummer</label><input class="form-input" type="tel" placeholder="999 00 000"/></div>
+      <div class="form-group"><label class="form-label">Melding</label><textarea class="form-input" placeholder="Fortell oss om bedriften din og hva du trenger..."></textarea></div>
+      <button class="btn-submit" onclick="handleSubmit(this)">Send henvendelse</button>
+      <p class="form-note">Vi svarer innen én virkedag. Ingen binding.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand">Phone<span>More</span></div><p class="footer-tagline">Mobilabonnement for norske bedrifter — enkelt, fleksibelt og rimelig.</p></div>
+    <div class="footer-col"><h4>Produkter</h4><ul><li><a href="abonnement.html">Abonnement</a></li><li><a href="tjenester.html">Tjenester</a></li><li><a href="dekning.html">Dekning</a></li></ul></div>
+    <div class="footer-col"><h4>Selskap</h4><ul><li><a href="om-oss.html">Om PhoneMore</a></li><li><a href="om-oss.html#kontakt">Kontakt</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="#">Personvern</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 PhoneMore AS · Org.nr. 123 456 789</div>
+    <div class="footer-links-bottom"><a href="#">Personvern</a><a href="#">Vilkår</a></div>
+  </div>
+</footer>
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>20),{passive:true});
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open')));
+function handleSubmit(btn){btn.textContent='Sendt! Vi tar kontakt snart ✓';btn.style.background='#16A34A';btn.disabled=true;}
+</script>
+</body>
+</html>
