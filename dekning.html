@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 :root{--bg:#F7F8FC;--surface:#FFFFFF;--dark:#0B0F1A;--dark-2:#161B2E;--blue:#2563EB;--blue-light:#3B82F6;--blue-soft:#EFF6FF;--cyan:#06B6D4;--muted:#64748B;--border:#E2E8F0;--white:#FFFFFF;--radius:14px;--green:#16A34A;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -76,13 +75,14 @@ nav.scrolled{box-shadow:0 2px 24px rgba(11,15,26,.08);}
 .legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
 .legend-5g{background:var(--blue);}
 .legend-4g{background:#0891B2;}
-#coverage-map{
+.map-wrap{
   width:100%;height:520px;border-radius:var(--radius);
   border:1px solid var(--border);
   box-shadow:0 4px 32px rgba(11,15,26,.08);
   overflow:hidden;
-  z-index:1;
+  position:relative;
 }
+#coverage-map{ width:100%;height:100%; }
 .map-note{font-size:.78rem;color:var(--muted);margin-top:1rem;text-align:center;}
 
 /* Leaflet popup customisation */
@@ -142,7 +142,7 @@ footer{background:var(--dark-2);padding:4rem 4rem 2rem;border-top:1px solid rgba
   .cities{padding:20px 1.5rem 60px;}
   .types-grid,.roaming-grid{grid-template-columns:1fr;}
   .cities-grid{grid-template-columns:1fr 1fr;}
-  #coverage-map{height:380px;}
+  .map-wrap{height:380px;}
   .map-header{flex-direction:column;align-items:flex-start;}
   .footer-top{grid-template-columns:1fr;gap:2rem;}
   footer{padding:3rem 1.5rem 1.5rem;}
@@ -222,7 +222,7 @@ footer{background:var(--dark-2);padding:4rem 4rem 2rem;border-top:1px solid rgba
         <div class="legend-item"><div class="legend-dot legend-4g"></div>4G+</div>
       </div>
     </div>
-    <div id="coverage-map"></div>
+    <div class="map-wrap"><div id="coverage-map"></div></div>
     <p class="map-note">Klikk på en by for detaljer · 5G rulles ut kontinuerlig</p>
   </div>
 </section>
@@ -272,6 +272,7 @@ footer{background:var(--dark-2);padding:4rem 4rem 2rem;border-top:1px solid rgba
     <div class="footer-links-bottom"><a href="#">Personvern</a><a href="#">Vilkår</a></div>
   </div>
 </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>20),{passive:true});
@@ -339,6 +340,9 @@ cities.forEach(c => {
     .addTo(map)
     .bindPopup(popup, { maxWidth: 200, closeButton: false });
 });
+
+// Force recalculate map size after render
+setTimeout(() => map.invalidateSize(), 200);
 </script>
 </body>
 </html>
